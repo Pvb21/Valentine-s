@@ -1,0 +1,122 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff5f9e, #ffc371);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: white;
+}
+
+/* Main Card */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 40px;
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); }
+    100% { transform: scale(1); }
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff2e63;
+    color: white;
+}
+
+#noBtn {
+    background: white;
+    color: #ff2e63;
+    position: relative;
+}
+
+/* Floating Hearts */
+.hearts span {
+    position: absolute;
+    animation: float 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+    50% { opacity: 1; }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Final Screen */
+.celebrate {
+    display: none;
+    position: absolute;
+    text-align: center;
+    animation: pop 1s ease;
+}
+/* YES button pulse vibe */
+#yesBtn {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 rgba(255, 46, 99, 0.7); 
+    }
+    50% { 
+        transform: scale(1.08); 
+        box-shadow: 0 0 25px rgba(255, 46, 99, 0.9); 
+    }
+    100% { 
+        transform: scale(1); 
+        box-shadow: 0 0 0 rgba(255, 46, 99, 0.7); 
+    }
+}
+
+/* Final message glow + pop */
+.celebrate {
+    animation: reveal 1.2s ease forwards;
+}
+
+@keyframes reveal {
+    0% {
+        transform: scale(0.6);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.celebrate h1,
+.celebrate p {
+    text-shadow: 0 0 15p
